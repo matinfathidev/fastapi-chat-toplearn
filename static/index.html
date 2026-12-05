@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat App 1 - SQLite + GraphQL + WebSocket</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Chat App 1</h1>
+    <p>SQLite + GraphQL + WebSocket</p>
+  </header>
+
+  <section id="auth" class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('login')">Login</button>
+      <button class="tab" onclick="showTab('register')">Register</button>
+    </div>
+
+    <div id="login" class="tab-panel active">
+      <input type="text" id="login-user" placeholder="Username">
+      <input type="password" id="login-pass" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p id="login-msg" class="msg"></p>
+    </div>
+
+    <div id="register" class="tab-panel hidden">
+      <input type="text" id="reg-user" placeholder="Username (min 3)">
+      <input type="password" id="reg-pass" placeholder="Password (min 6)">
+      <button onclick="register()">Register</button>
+      <p id="reg-msg" class="msg"></p>
+    </div>
+
+    <button onclick="fetchGraphQLUsers()" class="btn-secondary">Load Users via GraphQL</button>
+    <p id="gql-msg" class="msg"></p>
+  </section>
+
+  <section id="chat" class="card hidden">
+    <div class="chat-header">
+      <span id="chat-user"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <div id="messages" class="messages"></div>
+    <div class="input-area">
+      <input type="text" id="msg-input" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </section>
+</div>
+
+<script src="static/app.js"></script>
+</body>
+</html>
